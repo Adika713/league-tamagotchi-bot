@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: lol-tamagotchi-web
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    buildCommand: ""
+    startCommand: uvicorn web_api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DASHBOARD_API_KEY
+        value: "replace-me-with-secret"
+  - type: worker
+    name: lol-tamagotchi-worker
+    env: docker
+    dockerfilePath: ./Dockerfile
+    startCommand: python bot_worker.py
+    plan: starter
+
+# You will create a Render Postgres instance and set DATABASE_URL env var for both services in the Render UI.
